@@ -21,3 +21,12 @@ The target $y$ maps to the final decision fusion verdict, combining both the Smi
 2.  **Classic Plagiarism (Class 1):** The AI classifier labels the text as human, but the alignment score is high (indicating copy-pasting or manual patchwriting).
 3.  **LLM-Paraphrased Plagiarism (Class 2):** The AI classifier labels the text as LLM-generated, and the alignment score is high (indicating an LLM was used to rewrite a specific source).
 4.  **LLM-Generated Content (Class 3):** The AI classifier labels the text as LLM-generated, and the alignment score is low (indicating synthetic, source-less "hallucinated" content).
+
+## Example Scenarios
+
+* **EX-001 (Clean):** Represents authentic human writing where the AI classifier detects human authorship and the Smith-Waterman alignment score remains low. The text discusses semi-supervised Mean Teacher paradigms without demonstrating structural overlap with the retrieved source.
+* **EX-002 (Classic Plagiarism):** Demonstrates traditional copy-pasting or manual patchwriting. The classifier flags the text as human, but the Smith-Waterman algorithm detects high structural alignment with the source paragraph detailing HPC cluster execution and MixMatch frameworks.
+* **EX-003 (LLM-Paraphrased Plagiarism):** Illustrates the use of a Large Language Model to disguise stolen work. The classifier identifies the text as AI-generated, while the alignment step successfully maps the underlying semantic sequence back to the original source.
+* **EX-004 (LLM-Generated Content):** Captures fully synthetic text that lacks any real provenance. The classifier strongly flags the text as LLM-generated, and the alignment score remains low because no semantic match exists in the source corpus.
+
+Refer to the [samples.JSON](https://github.com/Sinthiya-Nawshin/ML-based-article-similarity-checking/blob/main/data/samples.json) file for structured examples.
